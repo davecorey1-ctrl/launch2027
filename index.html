@@ -451,6 +451,7 @@ function pick(k){var t=T[k];if(!t)return;document.getElementById("tName").textCo
 btns.forEach(function(b){b.addEventListener("click",function(){pick(b.dataset.t);var s=document.getElementById("f7");if(s)s.value=FV[b.dataset.t];})});
 if(H[c]){document.getElementById("h1").innerHTML=H[c][0];document.getElementById("heroLead").textContent=H[c][1];}
 if(T[c]){pick(c);document.getElementById("f7").value=FV[c];}
+var OFF={"ins-beaumont":"Beaumont","ins-redlands":"Redlands","ins-riverside":"Riverside"};if(OFF[c]){document.getElementById("f6").value=OFF[c];document.getElementById("h1").innerHTML=H.passed[0];document.getElementById("heroLead").textContent=H.passed[1];}
 if(c==="passed"){var r=document.querySelector('input[name="stage"][value="I passed the state exam"]');if(r)r.checked=true;}
 var FORM="https://docs.google.com/forms/d/e/1FAIpQLSff-icnugIfyevhf5rEsT9NreD9J80qA9tUfLfGYqPfJAcywQ/formResponse";
 var E={first:"entry.1453844028",last:"entry.894927268",phone:"entry.1701514475",email:"entry.745240919",stage:"entry.856315346",office:"entry.34026594",type:"entry.1516938018"};
