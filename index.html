@@ -241,6 +241,8 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.stamp .ring{transition:none}.btn:hover{transform:none}.stamp:hover .ring{transform:none}}
 .rmap{width:100%;max-width:880px;border-collapse:collapse;margin-top:26px;font-size:16px}.rmap th{text-align:left;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#72595E;padding:0 16px 10px 0;border-bottom:2px solid #670038}.rmap td{padding:14px 16px 14px 0;border-bottom:1px solid #ECE3E5;vertical-align:top}.rmap td:first-child{font-weight:700;color:#670038;width:130px;white-space:nowrap}.rnote{font-size:14px;color:#72595E;margin:12px 0 0}
 /* roadmap discovery */
+.field.bad input,.field.bad select{border-color:#a4002d;box-shadow:0 0 0 1px #a4002d}.field.bad .chips label{border-color:#a4002d}.field.bad>label,.field.bad>legend{color:#a4002d}
+.ferr{display:none;color:#a4002d;font-size:13px;margin:2px 0 0}.field.bad .ferr{display:block}
 .tcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
 .field .tcard{display:block;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink);font-size:13px}
 .tcard input{position:absolute;opacity:0;width:1px;height:1px}
@@ -477,7 +479,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <form id="rmq" novalidate style="display:none">
 <h3 class="st">STEP 1 OF 2</h3>
 <h4>Let's discover your potential</h4>
-<div class="field"><label for="r1">First name</label><input id="r1" name="first" autocomplete="given-name" required></div>
+<div class="field"><label for="r1">First name</label><input id="r1" name="first" autocomplete="given-name" required><p class="ferr">Add your first name so we can personalize your results.</p></div>
 <fieldset class="field"><legend>Which sounds most like you?</legend><p class="hint">Most people see themselves in more than one. Pick the closest. <a href="#types" style="color:var(--cab)">Compare the six types</a></p>
 <div class="tcards"><label class="tcard"><input type="radio" name="rtype" value="doer"><span><b>Do'er</b><small>You move quickly toward a clear goal.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="thinker"><span><b>Thinker</b><small>You research and want a well-supported decision.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="creator"><span><b>Creator</b><small>You enjoy fresh ideas and finding your own solution.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="helper"><span><b>Social / Helper</b><small>You connect with people and enjoy helping them.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="persuader"><span><b>Persuader</b><small>You enjoy leading, teaching and getting people excited.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="organizer"><span><b>Organizer</b><small>You like order, systems and getting details right.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="unsure"><span><b>I'm not sure</b><small>We'll suggest one from your answers below.</small></span></label></div></fieldset>
 <div class="field"><label for="r3">What did you do before real estate?</label><input id="r3" name="prev" placeholder="Teacher, nurse, restaurant manager..."></div>
@@ -508,7 +510,6 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 </div>
 <div class="field"><label for="r6">What is your biggest concern about starting your career?</label><input id="r6" name="concern" placeholder="In your own words"></div>
 <button class="btn btn-cab" type="submit">Show my opportunities</button>
-<p class="err" id="rerr" role="alert">Please add your first name so we can personalize your results.</p>
 <p class="fine">No obligation. No real estate experience necessary.</p>
 </form>
 <div class="rmres" id="rmres" aria-live="polite">
@@ -521,11 +522,11 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <p class="rmsmall">This is just the beginning. These are preliminary ideas based on your answers, not a promise of results. Your certified LAUNCH mentor will help you test them and build them into your 30-day Roadmap.</p>
 <form id="rmc" novalidate>
 <div class="row2">
-<div class="field"><label for="r7">Last name</label><input id="r7" name="last" autocomplete="family-name" required></div>
-<div class="field"><label for="r8">Mobile phone</label><input id="r8" name="phone" type="tel" autocomplete="tel" required></div>
+<div class="field"><label for="r7">Last name</label><input id="r7" name="last" autocomplete="family-name" required><p class="ferr">Add your last name.</p></div>
+<div class="field"><label for="r8">Mobile phone</label><input id="r8" name="phone" type="tel" autocomplete="tel" required><p class="ferr">Add a mobile number so your mentor can reach you.</p></div>
 </div>
 <div class="row2">
-<div class="field"><label for="r9">Email</label><input id="r9" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="r9">Email</label><input id="r9" name="email" type="email" autocomplete="email" required><p class="ferr">Add a valid email.</p></div>
 <div class="field"><label for="r10">Closest office</label><select id="r10" name="office"><option value="">Choose one</option><option>Beaumont</option><option>Redlands</option><option>Riverside</option><option>Not sure yet</option></select></div>
 </div>
 <fieldset class="field"><legend>Where are you right now?</legend>
@@ -533,9 +534,8 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <label><input type="radio" name="stage" value="I passed the state exam" required><span>I passed the state exam</span></label>
 <label><input type="radio" name="stage" value="I'm licensed and choosing a brokerage"><span>I'm licensed and choosing a brokerage</span></label>
 <label><input type="radio" name="stage" value="I'm still studying"><span>I'm still studying</span></label>
-</div></fieldset>
+</div><p class="ferr">Pick where you are right now.</p></fieldset>
 <button class="btn btn-cab" type="submit">Request my Roadmap consultation</button>
-<p class="err" id="rcerr" role="alert">Please fill in your last name, mobile, email and where you are right now.</p>
 <p class="fine">A certified LAUNCH mentor will review your answers and personally walk you through your opportunities. By submitting, you agree that Berkshire Hathaway HomeServices California Realty may contact you about LAUNCH 2027 by phone, text or email.</p>
 </form>
 <button class="rmback" type="button" id="rmedit">Edit my answers</button>
@@ -759,10 +759,11 @@ var AB={"Meeting people face-to-face":{oh:2,comm:1,sphere:1},"Hosting open house
 var CB={"Former coworkers and clients":{career:2,sphere:1},"Friends and family":{sphere:3},"Community organizations":{comm:3},"Sports and recreational groups":{sports:3},"Professional networks":{pro:3},"Social media audiences":{social:3},"I'm starting from scratch":{oh:2,farm:2,comm:1}};
 document.getElementById("rmgo").addEventListener("click",function(){document.getElementById("rmintro").style.display="none";document.getElementById("rmbox").classList.remove("pre");var f=document.getElementById("rmq");f.style.display="block";var i=document.getElementById("r1");if(i)i.focus({preventScroll:true});f.scrollIntoView({behavior:"smooth",block:"start"});});
 var F=document.getElementById("rmq"),RES=document.getElementById("rmres"),CF=document.getElementById("rmc"),ans={},pick=[];
+function bad(els){var first=null;document.querySelectorAll(".rmbox .field.bad").forEach(function(f){f.classList.remove("bad")});els.forEach(function(el){var f=el.closest(".field");if(f){f.classList.add("bad");if(!first)first=el;}});if(first){var f=first.closest(".field");f.scrollIntoView({behavior:"smooth",block:"center"});if(first.focus)setTimeout(function(){first.focus({preventScroll:true})},350);}return els.length===0;}
 function all(name){return Array.prototype.map.call(F.querySelectorAll('input[name="'+name+'"]:checked'),function(i){return i.value})}
 F.addEventListener("submit",function(e){e.preventDefault();
 var first=F.first.value.trim(),tsel=F.querySelector('input[name="rtype"]:checked'),ty=tsel?tsel.value:"unsure",guess=false;
-var ok=!!first;document.getElementById("rerr").style.display=ok?"none":"block";if(!ok)return;
+var ok=bad(first?[]:[F.first]);if(!ok)return;
 var prev=F.prev.value.trim(),acts=all("acts"),conn=all("conn");
 if(ty==="unsure"){guess=true;var G={"Meeting people face-to-face":{helper:2},"Hosting open houses":{persuader:2,doer:1},"Creating social media content":{creator:2},"Researching properties and market opportunities":{thinker:2},"Building professional relationships":{organizer:1,helper:1},"Becoming a neighborhood expert":{organizer:1,thinker:1},"Working with investors":{thinker:1,doer:1}},gs={doer:1,thinker:0,creator:0,helper:0,persuader:0,organizer:0};
 acts.forEach(function(a){var m=G[a]||{};for(var k in m)gs[k]+=m[k]});ty=Object.keys(gs).sort(function(a,b){return gs[b]-gs[a]})[0];}
@@ -784,11 +785,11 @@ F.style.display="none";RES.style.display="block";
 var o=document.getElementById("r10"),fo=document.getElementById("f6");if(fo&&fo.value&&!o.value)o.value=fo.value;
 RES.scrollIntoView({behavior:"smooth",block:"start"});
 });
+document.querySelectorAll(".rmbox input").forEach(function(i){i.addEventListener("input",function(){var f=i.closest(".field");if(f)f.classList.remove("bad")});i.addEventListener("change",function(){var f=i.closest(".field");if(f)f.classList.remove("bad")})});
 document.getElementById("rmedit").addEventListener("click",function(){RES.style.display="none";F.style.display="block";F.scrollIntoView({behavior:"smooth",block:"start"})});
 var FORM="https://docs.google.com/forms/d/e/1FAIpQLSff-icnugIfyevhf5rEsT9NreD9J80qA9tUfLfGYqPfJAcywQ/formResponse";
 CF.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(CF);
-var ok=d.get("last")&&d.get("phone")&&/\S+@\S+\.\S+/.test(d.get("email")||"")&&d.get("stage");
-document.getElementById("rcerr").style.display=ok?"none":"block";if(!ok)return;
+var miss=[];if(!d.get("last"))miss.push(CF.last);if(!d.get("phone"))miss.push(CF.phone);if(!/\S+@\S+\.\S+/.test(d.get("email")||""))miss.push(CF.email);if(!d.get("stage"))miss.push(CF.querySelector('input[name="stage"]'));if(!bad(miss))return;
 var top=P[pick[0]],hook=ans.prev?"I noticed you spent time in "+ans.prev.toLowerCase()+". Have you thought about how many real estate relationships you've already built through that career?":"You mentioned "+top.h+" - I'd love to show you how we could build a Roadmap around that.";
 var starter="Hi "+ans.first+", this is [mentor] with Berkshire Hathaway HomeServices California Realty. I just finished reviewing your LAUNCH questionnaire, and I think you have a couple of opportunities you may not have considered. "+hook+(ans.concern?" (Their biggest concern: "+ans.concern+".)":"");
 var pillars=pick.map(function(k,i){var o=P[k];return (i+1)+". "+o.n+" - "+(o.w[ans.tkey]||o.w._)}).join("\n")+"\nFirst assignment: "+top.t;
