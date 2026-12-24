@@ -242,6 +242,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 .rmap{width:100%;max-width:880px;border-collapse:collapse;margin-top:26px;font-size:16px}.rmap th{text-align:left;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#72595E;padding:0 16px 10px 0;border-bottom:2px solid #670038}.rmap td{padding:14px 16px 14px 0;border-bottom:1px solid #ECE3E5;vertical-align:top}.rmap td:first-child{font-weight:700;color:#670038;width:130px;white-space:nowrap}.rnote{font-size:14px;color:#72595E;margin:12px 0 0}
 /* roadmap discovery */
 #rmq,#rmres,#roadmap{scroll-margin-top:90px}
+@media (min-width:901px){.rmbox.pre{position:sticky;top:110px}}
 .rmgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:start;margin-top:8px}
 .rmq{font-family:var(--disp);font-size:22px;line-height:1.35;color:var(--goldl);margin:26px 0 0;text-transform:uppercase;letter-spacing:.02em}
 .rmlist{list-style:none;margin:30px 0 0;padding:0}
@@ -439,10 +440,12 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <div>
 <p class="eyebrow">Your personalized 30-day Launch Roadmap</p>
 <h2 id="rmh">You have your license. Let's discover where your business will come from.</h2>
+<p class="lead" style="font-weight:700">Every agent is a startup. Discover your strengths, uncover your opportunities and start building a personalized Roadmap with a certified LAUNCH mentor.</p>
 <p class="rmq">What if you knew exactly what to do tomorrow morning?</p>
-<p class="lead">You passed the exam. Now comes the part they didn't teach you in real estate school: where will your first clients come from? Every agent starts with different strengths, relationships and resources. Why should everyone follow the same business plan?</p>
+<p class="lead">You passed the exam. Now comes the part they didn't teach you in real estate school: where will your first clients come from? Every agent starts with different strengths, relationships, experiences and resources. Why should everyone follow the same business plan?</p>
 <p class="lead">Using The Never Ending Startup, we'll help you discover the opportunities already around you and build a step-by-step 30-day Roadmap to launch your business.</p>
-<ul class="rmlist" aria-label="Built around you">
+<p class="rmq" style="margin-top:34px">Built around you.</p>
+<ul class="rmlist" aria-label="Built around you" style="margin-top:14px">
 <li><b>Your personality</b><span>How your natural strengths can help you build business.</span></li>
 <li><b>Your opportunities</b><span>Sources of buyers, sellers and referrals you may be overlooking.</span></li>
 <li><b>Your three lead pillars</b><span>Three personalized strategies for generating new business.</span></li>
@@ -451,8 +454,15 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 </ul>
 <p class="rmimagine">Imagine opening your calendar Monday morning and knowing exactly where to begin.</p>
 </div>
-<div class="formbox rmbox">
-<form id="rmq" novalidate>
+<div class="formbox rmbox pre" id="rmbox">
+<div id="rmintro">
+<h3 class="st">YOUR PERSONALIZED ROADMAP</h3>
+<h4>Where will your first clients come from?</h4>
+<p style="margin:0 0 22px;font-size:16px">Take a few minutes to tell us about yourself. A certified LAUNCH mentor will review your responses and personally walk you through your opportunities.</p>
+<button class="btn btn-cab" type="button" id="rmgo">Discover my personalized Roadmap &rarr;</button>
+<p class="fine">No obligation. No real estate experience necessary.</p>
+</div>
+<form id="rmq" novalidate style="display:none">
 <h3 class="st">STEP 1 OF 2</h3>
 <h4>Let's discover your potential</h4>
 <div class="row2">
@@ -465,7 +475,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <label><input type="checkbox" name="acts" value="Meeting people face-to-face"><span>Meeting people face-to-face</span></label>
 <label><input type="checkbox" name="acts" value="Hosting open houses"><span>Hosting open houses</span></label>
 <label><input type="checkbox" name="acts" value="Creating social media content"><span>Creating social media content</span></label>
-<label><input type="checkbox" name="acts" value="Researching properties and markets"><span>Researching properties and markets</span></label>
+<label><input type="checkbox" name="acts" value="Researching properties and market opportunities"><span>Researching properties and market opportunities</span></label>
 <label><input type="checkbox" name="acts" value="Building professional relationships"><span>Building professional relationships</span></label>
 <label><input type="checkbox" name="acts" value="Becoming a neighborhood expert"><span>Becoming a neighborhood expert</span></label>
 <label><input type="checkbox" name="acts" value="Working with investors"><span>Working with investors</span></label>
@@ -476,7 +486,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <label><input type="checkbox" name="conn" value="Former coworkers and clients"><span>Former coworkers and clients</span></label>
 <label><input type="checkbox" name="conn" value="Friends and family"><span>Friends and family</span></label>
 <label><input type="checkbox" name="conn" value="Community organizations"><span>Community organizations</span></label>
-<label><input type="checkbox" name="conn" value="Sports and recreation groups"><span>Sports and recreation groups</span></label>
+<label><input type="checkbox" name="conn" value="Sports and recreational groups"><span>Sports and recreational groups</span></label>
 <label><input type="checkbox" name="conn" value="Professional networks"><span>Professional networks</span></label>
 <label><input type="checkbox" name="conn" value="Social media audiences"><span>Social media audiences</span></label>
 <label><input type="checkbox" name="conn" value="I'm starting from scratch"><span>I'm starting from scratch</span></label>
@@ -485,7 +495,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <div class="field"><label for="r4">Hours a week for your business</label><select id="r4" name="hours"><option value="">Choose one</option><option>Under 10</option><option>10 to 20</option><option>20 to 30</option><option>30 to 40</option><option>40 or more</option></select></div>
 <div class="field"><label for="r5">Your first-year income goal</label><select id="r5" name="income"><option value="">Choose one</option><option>Under $25,000</option><option>$25,000 to $50,000</option><option>$50,000 to $100,000</option><option>$100,000 or more</option><option>Not sure yet</option></select></div>
 </div>
-<div class="field"><label for="r6">Your biggest concern about starting</label><select id="r6" name="concern"><option value="">Choose one</option><option>Where my first clients will come from</option><option>Knowing what to do each day</option><option>Making money before my first closing</option><option>Contracts and paperwork</option><option>Confidence talking to people</option><option>Something else</option></select></div>
+<div class="field"><label for="r6">What is your biggest concern about starting your career?</label><input id="r6" name="concern" placeholder="In your own words"></div>
 <button class="btn btn-cab" type="submit">Show my opportunities</button>
 <p class="err" id="rerr" role="alert">Please add your first name and your type so we can personalize your results.</p>
 <p class="fine">No obligation. No real estate experience necessary.</p>
@@ -734,19 +744,20 @@ pro:{n:"Professional Referral Partners",w:{organizer:"Your reliability is what r
 sports:{n:"Sports & Recreation Circles",w:{_:"People you already see every week at the field, the gym or the club."},
  t:"List the teams, gyms or clubs where you see the same faces every week. Your mentor will help you plan a natural way to let them know you're in real estate.",h:"your sports and recreation circles"}};
 var TB={doer:{oh:2,sphere:1,farm:1},thinker:{farm:2,invest:2,pro:1},creator:{social:3,oh:1},helper:{comm:2,sphere:2,oh:2},persuader:{oh:2,social:2,comm:1},organizer:{farm:2,pro:2,invest:1}};
-var AB={"Meeting people face-to-face":{comm:2,oh:1,sphere:1},"Hosting open houses":{oh:3},"Creating social media content":{social:3},"Researching properties and markets":{farm:2,invest:1},"Building professional relationships":{pro:3},"Becoming a neighborhood expert":{farm:3,oh:1},"Working with investors":{invest:3}};
-var CB={"Former coworkers and clients":{career:2,sphere:1},"Friends and family":{sphere:3},"Community organizations":{comm:3},"Sports and recreation groups":{sports:3},"Professional networks":{pro:3},"Social media audiences":{social:3},"I'm starting from scratch":{oh:2,farm:2,comm:1}};
+var AB={"Meeting people face-to-face":{oh:2,comm:1,sphere:1},"Hosting open houses":{oh:3},"Creating social media content":{social:3},"Researching properties and market opportunities":{farm:2,invest:1},"Building professional relationships":{pro:3},"Becoming a neighborhood expert":{farm:3,oh:1},"Working with investors":{invest:3}};
+var CB={"Former coworkers and clients":{career:2,sphere:1},"Friends and family":{sphere:3},"Community organizations":{comm:3},"Sports and recreational groups":{sports:3},"Professional networks":{pro:3},"Social media audiences":{social:3},"I'm starting from scratch":{oh:2,farm:2,comm:1}};
+document.getElementById("rmgo").addEventListener("click",function(){document.getElementById("rmintro").style.display="none";document.getElementById("rmbox").classList.remove("pre");var f=document.getElementById("rmq");f.style.display="block";var i=document.getElementById("r1");if(i)i.focus({preventScroll:true});f.scrollIntoView({behavior:"smooth",block:"start"});});
 var F=document.getElementById("rmq"),RES=document.getElementById("rmres"),CF=document.getElementById("rmc"),ans={},pick=[];
 function all(name){return Array.prototype.map.call(F.querySelectorAll('input[name="'+name+'"]:checked'),function(i){return i.value})}
 F.addEventListener("submit",function(e){e.preventDefault();
 var first=F.first.value.trim(),ty=R2.value;
 var ok=first&&ty;document.getElementById("rerr").style.display=ok?"none":"block";if(!ok)return;
 var prev=F.prev.value.trim(),acts=all("acts"),conn=all("conn");
-ans={first:first,type:TN[ty],tkey:ty,prev:prev,acts:acts,conn:conn,hours:F.hours.value,income:F.income.value,concern:F.concern.value};
-var sc={oh:0,sphere:0,comm:0,social:0,farm:0,invest:0,pro:0,sports:0,career:0};
+ans={first:first,type:TN[ty],tkey:ty,prev:prev,acts:acts,conn:conn,hours:F.hours.value,income:F.income.value,concern:F.concern.value.trim()};
+var sc={oh:0,comm:0,sphere:0,social:0,farm:0,invest:0,pro:0,sports:0,career:0};
 function add(m){for(var k in m)sc[k]+=m[k]}
 add(TB[ty]||{});acts.forEach(function(a){add(AB[a]||{})});conn.forEach(function(x){add(CB[x]||{})});
-if(prev){sc.career+=4;P.career.n=cap(prev)+" Network";P.career.w={_:"Relationships you've already built in your "+prev.toLowerCase().trim()+" career."};
+if(prev){sc.career+=4;P.career.n=cap(prev)+" Industry Network";P.career.w={_:"Relationships you've already built in your "+prev.toLowerCase().trim()+" career."};
  P.career.t="List 25 people you know from your "+prev.toLowerCase().trim()+" career. Your mentor will help you decide who to reach first and what to say.";P.career.h="your "+prev.toLowerCase().trim()+" background";}
 else sc.career=-99;
 pick=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]||Object.keys(sc).indexOf(a)-Object.keys(sc).indexOf(b)}).slice(0,3);
