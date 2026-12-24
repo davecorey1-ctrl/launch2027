@@ -241,6 +241,16 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.stamp .ring{transition:none}.btn:hover{transform:none}.stamp:hover .ring{transform:none}}
 .rmap{width:100%;max-width:880px;border-collapse:collapse;margin-top:26px;font-size:16px}.rmap th{text-align:left;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#72595E;padding:0 16px 10px 0;border-bottom:2px solid #670038}.rmap td{padding:14px 16px 14px 0;border-bottom:1px solid #ECE3E5;vertical-align:top}.rmap td:first-child{font-weight:700;color:#670038;width:130px;white-space:nowrap}.rnote{font-size:14px;color:#72595E;margin:12px 0 0}
 /* roadmap discovery */
+.rmgrid{grid-template-areas:"head box" "body box";grid-template-rows:min-content 1fr;row-gap:0}
+.rmhead{grid-area:head}.rmbody{grid-area:body}.rmbox{grid-area:box}
+.rmbox{border-top:6px solid var(--goldl);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.rmget{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--goldt);margin:0 0 10px}
+.rmgets{list-style:none;margin:0 0 24px;padding:0}
+.rmgets li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line);font-size:15px;font-weight:600;color:var(--ink)}
+.rmgets b{width:26px;height:26px;border-radius:50%;background:var(--cab);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+#rmgo{min-height:60px;font-size:15px}@media (max-width:480px){#rmgo .dk{display:none}}
+@media (max-width:900px){.rmgrid{grid-template-areas:"head" "box" "body";grid-template-rows:auto;row-gap:36px}}
+
 .field.bad input,.field.bad select{border-color:#a4002d;box-shadow:0 0 0 1px #a4002d}.field.bad .chips label{border-color:#a4002d}.field.bad>label,.field.bad>legend{color:#a4002d}
 .ferr{display:none;color:#a4002d;font-size:13px;margin:2px 0 0}.field.bad .ferr{display:block}
 .tcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
@@ -255,7 +265,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 .tcard:last-child{grid-column:1/-1}
 @media (max-width:560px){.tcards{grid-template-columns:1fr}}
 
-#rmq,#rmres,#roadmap{scroll-margin-top:90px}
+#rmq,#rmres,#roadmap,#rmbox{scroll-margin-top:96px}
 @media (min-width:901px){.rmbox.pre{position:sticky;top:110px}}
 .rmgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:start;margin-top:8px}
 .rmq{font-family:var(--disp);font-size:22px;line-height:1.35;color:var(--goldl);margin:26px 0 0;text-transform:uppercase;letter-spacing:.02em}
@@ -295,7 +305,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <a href="#types">Your type</a>
 <a href="#mentors">Mentors</a>
 <a href="#culture">Culture</a>
-<a class="btn btn-gold" id="navCta" href="#roadmap">Build my Roadmap</a>
+<a class="btn btn-gold" id="navCta" href="#rmbox">Build my Roadmap</a>
 </nav>
 </div>
 </header>
@@ -308,7 +318,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <h1 id="h1">Your first three closings, <em>with a pro in your corner.</em></h1>
 <p class="lead" id="heroLead">Every new agent we hire launches with a mentor, a plan and a path. LAUNCH 2027 is how Berkshire Hathaway HomeServices California Realty turns a new license into a real business.</p>
 <div class="hero-ctas">
-<a class="btn btn-gold" id="ctaPrimary" href="#roadmap">Build my Roadmap</a>
+<a class="btn btn-gold" id="ctaPrimary" href="#rmbox">Build my Roadmap</a>
 <a class="btn btn-ghost" id="ctaSecondary" href="#meet">Meet your mentor</a>
 </div>
 <p class="callline">Prefer to talk? Call <a href="tel:+19095839600">909-583-9600</a></p>
@@ -371,7 +381,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <tr><td>Monday</td><td>Review your results with your mentor and decide what to repeat or change.</td></tr>
 </tbody></table>
 <p class="rnote">A sample week. Every roadmap is built for the agent who runs it.</p>
-<a class="btn btn-cab" href="#roadmap" style="margin-top:26px">Build my Roadmap</a>
+<a class="btn btn-cab" href="#rmbox" style="margin-top:26px">Build my Roadmap</a>
 </div>
 </section>
 
@@ -451,10 +461,12 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 
 <section id="roadmap" class="dark" aria-labelledby="rmh">
 <div class="wrap rmgrid">
-<div>
+<div class="rmhead">
 <p class="eyebrow">Your personalized 30-day Launch Roadmap</p>
 <h2 id="rmh">You have your license. Let's discover where your business will come from.</h2>
 <p class="lead" style="font-weight:700">Every agent is a startup. Discover your strengths, uncover your opportunities and start building a personalized Roadmap with a certified LAUNCH mentor.</p>
+</div>
+<div class="rmbody">
 <p class="rmq">What if you knew exactly what to do tomorrow morning?</p>
 <p class="lead">You passed the exam. Now comes the part they didn't teach you in real estate school: where will your first clients come from? Every agent starts with different strengths, relationships, experiences and resources. Why should everyone follow the same business plan?</p>
 <p class="lead">Using The Never Ending Startup, we'll help you discover the opportunities already around you and build a step-by-step 30-day Roadmap to launch your business.</p>
@@ -472,8 +484,14 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <div id="rmintro">
 <h3 class="st">YOUR PERSONALIZED ROADMAP</h3>
 <h4>Where will your first clients come from?</h4>
-<p style="margin:0 0 22px;font-size:16px">Take a few minutes to tell us about yourself. A certified LAUNCH mentor will review your responses and personally walk you through your opportunities.</p>
-<button class="btn btn-cab" type="button" id="rmgo">Discover my personalized Roadmap &rarr;</button>
+<p style="margin:0 0 18px;font-size:16px">Take a few minutes to tell us about yourself. A certified LAUNCH mentor will review your responses and personally walk you through your opportunities.</p>
+<p class="rmget">You'll see right away</p>
+<ul class="rmgets">
+<li><b>1</b>Your entrepreneurial profile</li>
+<li><b>2</b>Three potential lead pillars, built from your strengths and connections</li>
+<li><b>3</b>Your first potential assignment</li>
+</ul>
+<button class="btn btn-cab" type="button" id="rmgo">Discover my <span class="dk">personalized </span>Roadmap&nbsp;&rarr;</button>
 <p class="fine">No obligation. No real estate experience necessary.</p>
 </div>
 <form id="rmq" novalidate style="display:none">
@@ -727,7 +745,7 @@ var v=null;try{v=LS&&LS.getItem("l27cta")}catch(e){}
 if(v!=="A"&&v!=="B"){v=Math.random()<0.5?"A":"B";try{LS&&LS.setItem("l27cta",v)}catch(e){}}
 var qc=new URLSearchParams(location.search).get("c");if(qc){v="A";}
 var p=document.getElementById("ctaPrimary"),s=document.getElementById("ctaSecondary"),n=document.getElementById("navCta");
-if(v==="B"){p.textContent="Meet your mentor";p.href="#meet";s.textContent="Build my Roadmap";s.href="#roadmap";n.textContent="Meet your mentor";n.href="#meet";}
+if(v==="B"){p.textContent="Meet your mentor";p.href="#meet";s.textContent="Build my Roadmap";s.href="#rmbox";n.textContent="Meet your mentor";n.href="#meet";}
 var q=new URLSearchParams(location.search),c=(q.get("c")||"").toLowerCase(),src=(c||q.get("utm_source")||"direct")+" | cta-"+v+(qc?" (print)":"");
 window.L27SRC=src;
 var TN={doer:"Do'er",thinker:"Thinker",creator:"Creator",helper:"Social / Helper",persuader:"Persuader",organizer:"Organizer"};
