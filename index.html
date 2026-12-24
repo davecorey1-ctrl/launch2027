@@ -241,6 +241,18 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.stamp .ring{transition:none}.btn:hover{transform:none}.stamp:hover .ring{transform:none}}
 .rmap{width:100%;max-width:880px;border-collapse:collapse;margin-top:26px;font-size:16px}.rmap th{text-align:left;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#72595E;padding:0 16px 10px 0;border-bottom:2px solid #670038}.rmap td{padding:14px 16px 14px 0;border-bottom:1px solid #ECE3E5;vertical-align:top}.rmap td:first-child{font-weight:700;color:#670038;width:130px;white-space:nowrap}.rnote{font-size:14px;color:#72595E;margin:12px 0 0}
 /* roadmap discovery */
+.tcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.field .tcard{display:block;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink);font-size:13px}
+.tcard input{position:absolute;opacity:0;width:1px;height:1px}
+.tcard span{display:block;height:100%;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.tcard b{display:block;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--cab)}
+.field .tcard small{text-transform:none;letter-spacing:0;display:block;font-size:13px;line-height:1.4;color:#2A2223;margin-top:3px;font-weight:500}
+.tcard:hover span{border-color:var(--gold)}
+.tcard input:checked+span{border-color:var(--cab);background:var(--blush);box-shadow:inset 0 0 0 1px var(--cab)}
+.tcard input:focus-visible+span{outline:2px solid var(--cab);outline-offset:2px}
+.tcard:last-child{grid-column:1/-1}
+@media (max-width:560px){.tcards{grid-template-columns:1fr}}
+
 #rmq,#rmres,#roadmap{scroll-margin-top:90px}
 @media (min-width:901px){.rmbox.pre{position:sticky;top:110px}}
 .rmgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:start;margin-top:8px}
@@ -465,10 +477,9 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <form id="rmq" novalidate style="display:none">
 <h3 class="st">STEP 1 OF 2</h3>
 <h4>Let's discover your potential</h4>
-<div class="row2">
 <div class="field"><label for="r1">First name</label><input id="r1" name="first" autocomplete="given-name" required></div>
-<div class="field"><label for="r2">Your type</label><select id="r2" name="type"><option value="">Choose one</option><option value="doer">Do'er</option><option value="thinker">Thinker</option><option value="creator">Creator</option><option value="helper">Social / Helper</option><option value="persuader">Persuader</option><option value="organizer">Organizer</option></select></div>
-</div>
+<fieldset class="field"><legend>Which sounds most like you?</legend><p class="hint">Most people see themselves in more than one. Pick the closest. <a href="#types" style="color:var(--cab)">Compare the six types</a></p>
+<div class="tcards"><label class="tcard"><input type="radio" name="rtype" value="doer"><span><b>Do'er</b><small>You move quickly toward a clear goal.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="thinker"><span><b>Thinker</b><small>You research and want a well-supported decision.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="creator"><span><b>Creator</b><small>You enjoy fresh ideas and finding your own solution.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="helper"><span><b>Social / Helper</b><small>You connect with people and enjoy helping them.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="persuader"><span><b>Persuader</b><small>You enjoy leading, teaching and getting people excited.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="organizer"><span><b>Organizer</b><small>You like order, systems and getting details right.</small></span></label><label class="tcard"><input type="radio" name="rtype" value="unsure"><span><b>I'm not sure</b><small>We'll suggest one from your answers below.</small></span></label></div></fieldset>
 <div class="field"><label for="r3">What did you do before real estate?</label><input id="r3" name="prev" placeholder="Teacher, nurse, restaurant manager..."></div>
 <fieldset class="field"><legend>Which would you enjoy most?</legend><p class="hint">Pick any that fit.</p>
 <div class="chips">
@@ -497,7 +508,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 </div>
 <div class="field"><label for="r6">What is your biggest concern about starting your career?</label><input id="r6" name="concern" placeholder="In your own words"></div>
 <button class="btn btn-cab" type="submit">Show my opportunities</button>
-<p class="err" id="rerr" role="alert">Please add your first name and your type so we can personalize your results.</p>
+<p class="err" id="rerr" role="alert">Please add your first name so we can personalize your results.</p>
 <p class="fine">No obligation. No real estate experience necessary.</p>
 </form>
 <div class="rmres" id="rmres" aria-live="polite">
@@ -720,9 +731,9 @@ if(v==="B"){p.textContent="Meet your mentor";p.href="#meet";s.textContent="Build
 var q=new URLSearchParams(location.search),c=(q.get("c")||"").toLowerCase(),src=(c||q.get("utm_source")||"direct")+" | cta-"+v+(qc?" (print)":"");
 window.L27SRC=src;
 var TN={doer:"Do'er",thinker:"Thinker",creator:"Creator",helper:"Social / Helper",persuader:"Persuader",organizer:"Organizer"};
-var R2=document.getElementById("r2");
-document.querySelectorAll(".typebtn").forEach(function(b){b.addEventListener("click",function(){R2.value=b.dataset.t;})});
-if(TN[c])R2.value=c;
+function setT(k){var r=document.querySelector('input[name="rtype"][value="'+k+'"]');if(r)r.checked=true;}
+document.querySelectorAll(".typebtn").forEach(function(b){b.addEventListener("click",function(){setT(b.dataset.t);})});
+if(TN[c])setT(c);
 function esc(t){return String(t).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
 function cap(t){t=t.trim().replace(/\s+/g," ");if(t.length>40)t=t.slice(0,40).trim();return t.charAt(0).toUpperCase()+t.slice(1)}
 var P={
@@ -750,10 +761,12 @@ document.getElementById("rmgo").addEventListener("click",function(){document.get
 var F=document.getElementById("rmq"),RES=document.getElementById("rmres"),CF=document.getElementById("rmc"),ans={},pick=[];
 function all(name){return Array.prototype.map.call(F.querySelectorAll('input[name="'+name+'"]:checked'),function(i){return i.value})}
 F.addEventListener("submit",function(e){e.preventDefault();
-var first=F.first.value.trim(),ty=R2.value;
-var ok=first&&ty;document.getElementById("rerr").style.display=ok?"none":"block";if(!ok)return;
+var first=F.first.value.trim(),tsel=F.querySelector('input[name="rtype"]:checked'),ty=tsel?tsel.value:"unsure",guess=false;
+var ok=!!first;document.getElementById("rerr").style.display=ok?"none":"block";if(!ok)return;
 var prev=F.prev.value.trim(),acts=all("acts"),conn=all("conn");
-ans={first:first,type:TN[ty],tkey:ty,prev:prev,acts:acts,conn:conn,hours:F.hours.value,income:F.income.value,concern:F.concern.value.trim()};
+if(ty==="unsure"){guess=true;var G={"Meeting people face-to-face":{helper:2},"Hosting open houses":{persuader:2,doer:1},"Creating social media content":{creator:2},"Researching properties and market opportunities":{thinker:2},"Building professional relationships":{organizer:1,helper:1},"Becoming a neighborhood expert":{organizer:1,thinker:1},"Working with investors":{thinker:1,doer:1}},gs={doer:1,thinker:0,creator:0,helper:0,persuader:0,organizer:0};
+acts.forEach(function(a){var m=G[a]||{};for(var k in m)gs[k]+=m[k]});ty=Object.keys(gs).sort(function(a,b){return gs[b]-gs[a]})[0];}
+ans={first:first,type:TN[ty]+(guess?" (suggested - visitor not sure)":""),tkey:ty,prev:prev,acts:acts,conn:conn,hours:F.hours.value,income:F.income.value,concern:F.concern.value.trim()};
 var sc={oh:0,comm:0,sphere:0,social:0,farm:0,invest:0,pro:0,sports:0,career:0};
 function add(m){for(var k in m)sc[k]+=m[k]}
 add(TB[ty]||{});acts.forEach(function(a){add(AB[a]||{})});conn.forEach(function(x){add(CB[x]||{})});
@@ -762,7 +775,7 @@ if(prev){sc.career+=4;P.career.n=cap(prev)+" Industry Network";P.career.w={_:"Re
 else sc.career=-99;
 pick=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]||Object.keys(sc).indexOf(a)-Object.keys(sc).indexOf(b)}).slice(0,3);
 document.getElementById("rmhello").textContent=first+", here's where we would start.";
-document.getElementById("rmtype").textContent=TN[ty];
+document.getElementById("rmtype").textContent=TN[ty]+(guess?" (our best guess - your mentor will confirm it with you)":"");
 var bits=[];if(prev)bits.push("your experience in "+prev.toLowerCase());if(acts.length&&acts[0]!=="I'm not sure yet")bits.push("your interest in "+acts[0].toLowerCase());
 document.getElementById("rmwhy").textContent="Based on your personality"+(bits.length?", "+bits.join(" and "):"")+", here are three opportunities worth exploring.";
 document.getElementById("rmrows").innerHTML=pick.map(function(k){var o=P[k];return "<tr><td>"+esc(o.n)+"</td><td>"+esc(o.w[ty]||o.w._)+"</td></tr>"}).join("");
