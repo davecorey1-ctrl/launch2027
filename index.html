@@ -755,21 +755,22 @@ document.querySelectorAll(".typebtn").forEach(function(b){b.addEventListener("cl
 if(TN[c])setT(c);
 function esc(t){return String(t).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
 function cap(t){t=t.trim().replace(/\s+/g," ");if(t.length>40)t=t.slice(0,40).trim();return t.charAt(0).toUpperCase()+t.slice(1)}
+function clean(t){t=t.trim().replace(/\s+/g," ");return t.length>40?t.slice(0,40).trim():t}
 var P={
 oh:{n:"Open House Neighborhood Campaign",w:{helper:"Your ability to make strangers comfortable.",persuader:"Your energy in front of a room full of buyers.",doer:"Open houses reward your pace: more doors, more conversations.",_:"Face-to-face conversations with buyers and neighbors."},
  t:"Identify three upcoming open house opportunities in a neighborhood you would enjoy becoming an expert in. Your mentor will help you secure hosting approval and plan your neighborhood campaign.",h:"open houses"},
 career:{n:"",w:{_:""},t:"",h:""},
-sphere:{n:"Friends & Family Sphere",w:{helper:"People who already know you, trust you and want to help.",_:"People who already know and trust you."},
+sphere:{n:"Friends & Family Sphere",w:{doer:"A quick, steady outreach rhythm turns people you know into clients.",helper:"People who already know you, trust you and want to help.",_:"People who already know and trust you."},
  t:"Write down 50 people who would take your call. Your mentor will help you turn that list into your first conversations.",h:"the people who already know you"},
-comm:{n:"Community Networking",w:{helper:"Your natural ability to connect people and build trust.",persuader:"Your gift for rallying people around a cause.",_:"Your connections through community groups and organizations."},
+comm:{n:"Community Networking",w:{doer:"Showing up consistently is how a group learns to trust you.",helper:"Your natural ability to connect people and build trust.",persuader:"Your gift for rallying people around a cause.",_:"Your connections through community groups and organizations."},
  t:"Pick two community groups you belong to or would enjoy joining. Your mentor will help you plan how to show up and add value.",h:"your community connections"},
-social:{n:"Social Media Content",w:{creator:"Your creativity, turned into content people want to share.",persuader:"Your ability to explain value and get people excited.",_:"An audience you can grow online."},
+social:{n:"Social Media Content",w:{doer:"Short, frequent posts fit your bias for action.",creator:"Your creativity, turned into content people want to share.",persuader:"Your ability to explain value and get people excited.",_:"An audience you can grow online."},
  t:"Sketch three short posts about the neighborhood you want to be known for. Your mentor will help you shape them and keep them on brand.",h:"social media"},
-farm:{n:"Neighborhood Expert",w:{thinker:"Your eye for detail can make you the go-to source on one neighborhood.",organizer:"Your systems can turn one neighborhood into a steady pipeline.",_:"Becoming the agent a neighborhood thinks of first."},
+farm:{n:"Neighborhood Expert",w:{doer:"Your pace builds name recognition in one neighborhood fast.",thinker:"Your eye for detail can make you the go-to source on one neighborhood.",organizer:"Your systems can turn one neighborhood into a steady pipeline.",_:"Becoming the agent a neighborhood thinks of first."},
  t:"Choose one neighborhood you'd enjoy knowing better than anyone. Your mentor will help you pull its recent sales and plan your first outreach.",h:"becoming a neighborhood expert"},
-invest:{n:"Investor Relationships",w:{thinker:"Your research skills fit investors who buy on the numbers.",organizer:"Investors value an agent who tracks every detail.",_:"Clients who buy more than once."},
+invest:{n:"Investor Relationships",w:{doer:"Investors move fast and reward agents who keep up.",creator:"Investors value an agent who spots the angle others miss.",thinker:"Your research skills fit investors who buy on the numbers.",organizer:"Investors value an agent who tracks every detail.",_:"Clients who buy more than once."},
  t:"List anyone you know who owns rentals or wants to. Your mentor will help you plan a numbers-first conversation.",h:"working with investors"},
-pro:{n:"Professional Referral Partners",w:{organizer:"Your reliability is what referral partners look for.",_:"Lenders, CPAs and attorneys who refer agents they trust."},
+pro:{n:"Professional Referral Partners",w:{doer:"Your follow-through turns one introduction into a steady referral source.",thinker:"Partners trust an agent who knows the details cold.",organizer:"Your reliability is what referral partners look for.",_:"Lenders, CPAs and attorneys who refer agents they trust."},
  t:"Name five professionals you trust: a lender, a CPA, an attorney. Your mentor will help you plan a referral conversation with each.",h:"professional relationships"},
 sports:{n:"Sports & Recreation Circles",w:{_:"People you already see every week at the field, the gym or the club."},
  t:"List the teams, gyms or clubs where you see the same faces every week. Your mentor will help you plan a natural way to let them know you're in real estate.",h:"your sports and recreation circles"}};
@@ -790,13 +791,13 @@ ans={first:first,type:TN[ty]+(guess?" (suggested - visitor not sure)":""),tkey:t
 var sc={oh:0,comm:0,sphere:0,social:0,farm:0,invest:0,pro:0,sports:0,career:0};
 function add(m){for(var k in m)sc[k]+=m[k]}
 add(TB[ty]||{});acts.forEach(function(a){add(AB[a]||{})});conn.forEach(function(x){add(CB[x]||{})});
-if(prev){sc.career+=4;P.career.n=cap(prev)+" Industry Network";P.career.w={_:"Relationships you've already built in your "+prev.toLowerCase().trim()+" career."};
- P.career.t="List 25 people you know from your "+prev.toLowerCase().trim()+" career. Your mentor will help you decide who to reach first and what to say.";P.career.h="your "+prev.toLowerCase().trim()+" background";}
+if(prev){var pv=clean(prev);sc.career+=4;P.career.n=cap(pv)+" Network";P.career.w={_:"The relationships you built in your "+pv+" days."};
+ P.career.t="List 25 people you know from your "+pv+" days. Your mentor will help you decide who to reach first and what to say.";P.career.h="your "+pv+" background";}
 else sc.career=-99;
 pick=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]||Object.keys(sc).indexOf(a)-Object.keys(sc).indexOf(b)}).slice(0,3);
 document.getElementById("rmhello").textContent=first+", here's where we would start.";
 document.getElementById("rmtype").textContent=TN[ty]+(guess?" (our best guess - your mentor will confirm it with you)":"");
-var bits=[];if(prev)bits.push("your experience in "+prev.toLowerCase());if(acts.length&&acts[0]!=="I'm not sure yet")bits.push("your interest in "+acts[0].toLowerCase());
+var bits=[];if(prev)bits.push("your "+clean(prev)+" background");if(acts.length&&acts[0]!=="I'm not sure yet")bits.push("your interest in "+acts[0].toLowerCase());
 document.getElementById("rmwhy").textContent="Based on your personality"+(bits.length?", "+bits.join(" and "):"")+", here are three opportunities worth exploring.";
 document.getElementById("rmrows").innerHTML=pick.map(function(k){var o=P[k];return "<tr><td>"+esc(o.n)+"</td><td>"+esc(o.w[ty]||o.w._)+"</td></tr>"}).join("");
 document.getElementById("rmtask").textContent=P[pick[0]].t;
@@ -809,7 +810,7 @@ document.getElementById("rmedit").addEventListener("click",function(){RES.style.
 var FORM="https://docs.google.com/forms/d/e/1FAIpQLSff-icnugIfyevhf5rEsT9NreD9J80qA9tUfLfGYqPfJAcywQ/formResponse";
 CF.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(CF);
 var miss=[];if(!d.get("last"))miss.push(CF.last);if(!d.get("phone"))miss.push(CF.phone);if(!/\S+@\S+\.\S+/.test(d.get("email")||""))miss.push(CF.email);if(!d.get("stage"))miss.push(CF.querySelector('input[name="stage"]'));if(!bad(miss))return;
-var top=P[pick[0]],hook=ans.prev?"I noticed you spent time in "+ans.prev.toLowerCase()+". Have you thought about how many real estate relationships you've already built through that career?":"You mentioned "+top.h+" - I'd love to show you how we could build a Roadmap around that.";
+var top=P[pick[0]],hook=ans.prev?"I saw "+clean(ans.prev)+" on your questionnaire. Have you thought about how many real estate relationships you've already built there?":"You mentioned "+top.h+" - I'd love to show you how we could build a Roadmap around that.";
 var starter="Hi "+ans.first+", this is [mentor] with Berkshire Hathaway HomeServices California Realty. I just finished reviewing your LAUNCH questionnaire, and I think you have a couple of opportunities you may not have considered. "+hook+(ans.concern?" (Their biggest concern: "+ans.concern+".)":"");
 var pillars=pick.map(function(k,i){var o=P[k];return (i+1)+". "+o.n+" - "+(o.w[ans.tkey]||o.w._)}).join("\n")+"\nFirst assignment: "+top.t;
 var b=new URLSearchParams();
