@@ -284,6 +284,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 .rmtable th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldt);padding:0 12px 8px 0;border-bottom:2px solid var(--cab)}
 .rmtable td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .rmtable td:first-child{font-weight:700;color:var(--cab);width:44%}
+.rmmail{border:1px solid var(--line,#ECE3E5);padding:16px 18px;margin:0 0 20px}.rmmail>b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldt);margin-bottom:4px}.rmmail>p{margin:0 0 10px;font-size:15px}#rmm{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}#rmm .field{flex:1 1 220px;margin:0}#rmm .btn{flex:0 0 auto}.rmok{display:none;margin:8px 0 0;font-weight:700;color:var(--cab)}.rmmail.done #rmm{display:none}.rmmail.done .rmok{display:block}.rmnext{font-size:17px;margin:4px 0 12px}
 .rmassign{background:var(--blush);border-left:3px solid var(--cab);padding:16px 18px;margin:0 0 16px;font-size:15px}
 .rmassign b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldt);margin-bottom:6px}
 .rmsmall{font-size:12px;color:var(--muted);margin:0 0 18px}
@@ -420,6 +421,16 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <table class="rmtable"><thead><tr><th>Potential lead pillar</th><th>Why it may fit you</th></tr></thead><tbody id="rmrows"></tbody></table>
 <div class="rmassign"><b>Your first potential assignment</b><span id="rmtask"></span></div>
 <p class="rmsmall">This is just the beginning. These are preliminary ideas based on your answers, not a promise of results. Your certified LAUNCH mentor will help you test them and build them into your 30-day Roadmap.</p>
+<div class="rmmail" id="rmmail">
+<b>Keep these ideas</b>
+<p>We'll email you a one-page PDF of your Roadmap starting point.</p>
+<form id="rmm" novalidate>
+<div class="field"><label for="rm1">Email</label><input id="rm1" name="email" type="email" autocomplete="email" required><p class="ferr">Add a valid email.</p></div>
+<button class="btn btn-cab" type="submit"><span>Email me my Roadmap ideas</span></button>
+</form>
+<p class="rmok" id="rmmok" role="status">Sent. Check your inbox in a minute or two.</p>
+</div>
+<h4 class="rmnext">Ready for the next step? Request your Roadmap consultation.</h4>
 <form id="rmc" novalidate>
 <div class="row2">
 <div class="field"><label for="r7">Last name</label><input id="r7" name="last" autocomplete="family-name" required><p class="ferr">Add your last name.</p></div>
@@ -711,6 +722,7 @@ creator:["Creator","You enjoy fresh ideas and finding your own solution.","Creat
 helper:["Social / Helper","You connect with people and enjoy helping them.","Strong relationships, broad networks and referral opportunities.","Conversations and too many commitments can scatter your time.","Protect written time blocks. Agree on a next step and use an accountability partner to keep commitments."],
 persuader:["Persuader","You enjoy leading, teaching and getting people excited.","Explaining value, motivating others and moving toward goals.","New projects can push details and people aside.","Finish the current test before adding another. Use a follow-through checklist and recognize the people who help you."],
 organizer:["Organizer","You like order, systems and getting details right.","Reliable processes, organized information and useful patterns.","Setup, technology or perfection can replace real outreach.","Limit preparation time. Schedule real conversations and use your systems to support the next step."]};
+window.L27T=T;
 var H={
 doer:["Licensed. <em>Now launch.</em>","No waiting around. Meet your mentor, get your plan and start working with real clients this month."],
 thinker:["A plan <em>you can check.</em>","LAUNCH runs on The Never Ending Startup: discover what works for you, prove it with real results and build a business you can grow."],
@@ -810,6 +822,13 @@ RES.scrollIntoView({behavior:"smooth",block:"start"});
 });
 document.querySelectorAll(".rmbox input").forEach(function(i){i.addEventListener("input",function(){var f=i.closest(".field");if(f)f.classList.remove("bad")});i.addEventListener("change",function(){var f=i.closest(".field");if(f)f.classList.remove("bad")})});
 document.getElementById("rmedit").addEventListener("click",function(){RES.style.display="none";F.style.display="block";F.scrollIntoView({behavior:"smooth",block:"start"})});
+var HOOK="https://hooks.zapier.com/hooks/catch/23766384/EcQmce2Np74J44tV/";
+function payload(ev,extra){var t=(window.L27T||{})[ans.tkey]||[];var p={event:ev,first:ans.first,email:"",type:ans.type,type_line:t[1]||"",type_edge:t[2]||"",type_guard:t[4]||"",prev:ans.prev,acts:ans.acts.join(", "),conn:ans.conn.join(", "),hours:ans.hours,income:ans.income,concern:ans.concern,why:document.getElementById("rmwhy").textContent,assignment:P[pick[0]].t,src:src+" | roadmap"};
+pick.forEach(function(k,i){var o=P[k];p["p"+(i+1)+"n"]=o.n;p["p"+(i+1)+"w"]=o.w[ans.tkey]||o.w._;});for(var k in extra)p[k]=extra[k];return p;}
+function hook(p){try{return fetch(HOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(p)}).catch(function(){})}catch(e){return Promise.resolve()}}
+var MF=document.getElementById("rmm");
+MF.addEventListener("submit",function(e){e.preventDefault();var em=MF.email.value.trim();if(!bad(/\S+@\S+\.\S+/.test(em)?[]:[MF.email]))return;
+var b=MF.querySelector("button");b.disabled=true;hook(payload("pdf",{email:em,office:(document.getElementById("r10")||{}).value||""})).then(function(){document.getElementById("rmmail").classList.add("done");var r9=document.getElementById("r9");if(r9&&!r9.value)r9.value=em;});});
 var FORM="https://docs.google.com/forms/d/e/1FAIpQLSff-icnugIfyevhf5rEsT9NreD9J80qA9tUfLfGYqPfJAcywQ/formResponse";
 CF.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(CF);
 var miss=[];if(!d.get("last"))miss.push(CF.last);if(!d.get("phone"))miss.push(CF.phone);if(!/\S+@\S+\.\S+/.test(d.get("email")||""))miss.push(CF.email);if(!d.get("stage"))miss.push(CF.querySelector('input[name="stage"]'));if(!bad(miss))return;
@@ -820,6 +839,7 @@ var b=new URLSearchParams();
 function a(k,val){if(val)b.append(k,val)}
 a("entry.1453844028",ans.first);a("entry.894927268",d.get("last"));a("entry.1701514475",d.get("phone"));a("entry.745240919",d.get("email"));a("entry.856315346",d.get("stage"));a("entry.34026594",d.get("office"));a("entry.1516938018",ans.type);
 a("entry.2051942108",src+" | roadmap");a("entry.730808961",ans.prev);a("entry.775602112",ans.acts.join(", "));a("entry.184846886",ans.conn.join(", "));a("entry.148117582",ans.hours);a("entry.1775354620",ans.concern);a("entry.1974854371",ans.income);a("entry.419167431",pillars);a("entry.1595868786",starter);
+hook(payload("consult",{email:d.get("email"),last:d.get("last"),phone:d.get("phone"),office:d.get("office")||"",stage:d.get("stage"),starter:starter}));
 fetch(FORM,{method:"POST",mode:"no-cors",body:b}).catch(function(){}).then(function(){RES.style.display="none";document.getElementById("rmthanks").style.display="block";});
 });
 })();
