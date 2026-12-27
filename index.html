@@ -835,8 +835,8 @@ var b=MF.querySelector("button");b.disabled=true;hook(payload("pdf",{email:em,of
 var FORM="https://docs.google.com/forms/d/e/1FAIpQLSff-icnugIfyevhf5rEsT9NreD9J80qA9tUfLfGYqPfJAcywQ/formResponse";
 CF.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(CF);
 var miss=[];if(!d.get("last"))miss.push(CF.last);if(!d.get("phone"))miss.push(CF.phone);if(!/\S+@\S+\.\S+/.test(d.get("email")||""))miss.push(CF.email);if(!d.get("stage"))miss.push(CF.querySelector('input[name="stage"]'));if(!bad(miss))return;
-var top=P[pick[0]],hook=ans.prev?"I saw "+clean(ans.prev)+" on your questionnaire. Have you thought about how many real estate relationships you've already built there?":"You mentioned "+top.h+" - I'd love to show you how we could build a Roadmap around that.";
-var starter="Hi "+ans.first+", this is [mentor] with Berkshire Hathaway HomeServices California Realty. I just finished reviewing your LAUNCH questionnaire, and I think you have a couple of opportunities you may not have considered. "+hook+(ans.concern?" (Their biggest concern: "+ans.concern+".)":"");
+var top=P[pick[0]],opener=ans.prev?"I saw "+clean(ans.prev)+" on your questionnaire. Have you thought about how many real estate relationships you've already built there?":"You mentioned "+top.h+" - I'd love to show you how we could build a Roadmap around that.";
+var starter="Hi "+ans.first+", this is [mentor] with Berkshire Hathaway HomeServices California Realty. I just finished reviewing your LAUNCH questionnaire, and I think you have a couple of opportunities you may not have considered. "+opener+(ans.concern?" (Their biggest concern: "+ans.concern+".)":"");
 var pillars=pick.map(function(k,i){var o=P[k];return (i+1)+". "+o.n+" - "+(o.w[ans.tkey]||o.w._)}).join("\n")+"\nFirst assignment: "+top.t;
 var b=new URLSearchParams();
 function a(k,val){if(val)b.append(k,val)}
