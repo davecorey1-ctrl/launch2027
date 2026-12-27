@@ -1,0 +1,19 @@
+name: Daily form check
+on:
+  schedule:
+    - cron: "17 14 * * *"   # 6:17 AM Pacific (7:17 AM during daylight time)
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Wait for GitHub Pages after a push
+        if: github.event_name == 'push'
+        run: sleep 90
+      - run: node .github/scripts/check-forms.mjs
