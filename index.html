@@ -446,6 +446,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <label><input type="radio" name="stage" value="I passed the state exam" required><span>I passed the state exam</span></label>
 <label><input type="radio" name="stage" value="I'm licensed and choosing a brokerage"><span>I'm licensed and choosing a brokerage</span></label>
 <label><input type="radio" name="stage" value="I'm still studying"><span>I'm still studying</span></label>
+<label><input type="radio" name="stage" value="ON ROSTER - already a BHHS California Realty agent"><span>I'm already a BHHS California Realty agent</span></label>
 </div><p class="ferr">Pick where you are right now.</p><p class="studynote">Still working on your license? You can take California's pre-licensing courses online with <a href="https://bhhs.theceshop.com/online-education/california/real-estate/sales-license/pre-licensing/courses.html" target="_blank" rel="noopener">The CE Shop</a>, a Berkshire Hathaway HomeServices education partner. Start your Roadmap now - your mentor will be ready when you pass.</p></fieldset>
 <button class="btn btn-cab" type="submit">Request my Roadmap consultation</button>
 <p class="fine">A certified LAUNCH mentor will review your answers and personally walk you through your opportunities. By submitting, you agree that Berkshire Hathaway HomeServices California Realty may contact you about LAUNCH 2027 by phone, text or email.</p>
@@ -685,6 +686,7 @@ footer .disc{margin-top:26px;max-width:900px;color:#AA979C}
 <label><input type="radio" name="stage" value="I passed the state exam" required><span>I passed the state exam</span></label>
 <label><input type="radio" name="stage" value="I'm licensed and choosing a brokerage"><span>I'm licensed and choosing a brokerage</span></label>
 <label><input type="radio" name="stage" value="I'm still studying"><span>I'm still studying</span></label>
+<label><input type="radio" name="stage" value="ON ROSTER - already a BHHS California Realty agent"><span>I'm already a BHHS California Realty agent</span></label>
 </div>
 <p class="studynote">Still working on your license? You can take California's pre-licensing courses online with <a href="https://bhhs.theceshop.com/online-education/california/real-estate/sales-license/pre-licensing/courses.html" target="_blank" rel="noopener">The CE Shop</a>, a Berkshire Hathaway HomeServices education partner. Start your Roadmap now - your mentor will be ready when you pass.</p>
 </fieldset>
@@ -809,13 +811,14 @@ ans={first:first,type:TN[ty]+(guess?" (suggested - visitor not sure)":""),tkey:t
 var sc={oh:0,comm:0,sphere:0,social:0,farm:0,invest:0,pro:0,sports:0,career:0};
 function add(m){for(var k in m)sc[k]+=m[k]}
 add(TB[ty]||{});acts.forEach(function(a){add(AB[a]||{})});conn.forEach(function(x){add(CB[x]||{})});
-if(prev){var pv=clean(prev);sc.career+=4;P.career.n=cap(pv)+" Network";P.career.w={_:"The relationships you built in your "+pv+" days."};
- P.career.t="List 25 people you know from your "+pv+" days. Your mentor will help you decide who to reach first and what to say.";P.career.h="your "+pv+" background";}
+if(prev){var pv=clean(prev),short=pv.split(" ").length<=3&&pv.length<=25&&!/[,.;!?]/.test(pv);sc.career+=4;
+ if(short){P.career.n=cap(pv)+" Network";P.career.w={_:"The relationships you built in your "+pv+" days."};P.career.t="List 25 people you know from your "+pv+" days. Your mentor will help you decide who to reach first and what to say.";P.career.h="your "+pv+" background";}
+ else{P.career.n="Past-Career Network";P.career.w={_:"The people who already know and trust you from your life before real estate."};P.career.t="List 25 people you know from your life before real estate. Your mentor will help you decide who to reach first and what to say.";P.career.h="your background before real estate";}}
 else sc.career=-99;
 pick=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]||Object.keys(sc).indexOf(a)-Object.keys(sc).indexOf(b)}).slice(0,3);
 document.getElementById("rmhello").textContent=first+", here's where we would start.";
 document.getElementById("rmtype").textContent=TN[ty]+(guess?" (our best guess - your mentor will confirm it with you)":"");
-var bits=[];if(prev)bits.push("your "+clean(prev)+" background");if(acts.length&&acts[0]!=="I'm not sure yet")bits.push("your interest in "+acts[0].toLowerCase());
+var bits=[];if(prev)bits.push(P.career.h);if(acts.length&&acts[0]!=="I'm not sure yet")bits.push("your interest in "+acts[0].toLowerCase());
 document.getElementById("rmwhy").textContent="Based on your personality"+(bits.length?", "+bits.join(" and "):"")+", here are three opportunities worth exploring.";
 document.getElementById("rmrows").innerHTML=pick.map(function(k){var o=P[k];return "<tr><td>"+esc(o.n)+"</td><td>"+esc(o.w[ty]||o.w._)+"</td></tr>"}).join("");
 document.getElementById("rmtask").textContent=P[pick[0]].t;
@@ -835,7 +838,7 @@ var b=MF.querySelector("button");b.disabled=true;hook(payload("pdf",{email:em,of
 var FORM="https://docs.google.com/forms/d/e/1FAIpQLSff-icnugIfyevhf5rEsT9NreD9J80qA9tUfLfGYqPfJAcywQ/formResponse";
 CF.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(CF);
 var miss=[];if(!d.get("last"))miss.push(CF.last);if(!d.get("phone"))miss.push(CF.phone);if(!/\S+@\S+\.\S+/.test(d.get("email")||""))miss.push(CF.email);if(!d.get("stage"))miss.push(CF.querySelector('input[name="stage"]'));if(!bad(miss))return;
-var top=P[pick[0]],opener=ans.prev?"I saw "+clean(ans.prev)+" on your questionnaire. Have you thought about how many real estate relationships you've already built there?":"You mentioned "+top.h+" - I'd love to show you how we could build a Roadmap around that.";
+var top=P[pick[0]],opener=ans.prev?"I loved reading about "+P.career.h+" on your questionnaire. Have you thought about how many real estate relationships you've already built there?":"You mentioned "+top.h+" - I'd love to show you how we could build a Roadmap around that.";
 var starter="Hi "+ans.first+", this is [mentor] with Berkshire Hathaway HomeServices California Realty. I just finished reviewing your LAUNCH questionnaire, and I think you have a couple of opportunities you may not have considered. "+opener+(ans.concern?" (Their biggest concern: "+ans.concern+".)":"");
 var pillars=pick.map(function(k,i){var o=P[k];return (i+1)+". "+o.n+" - "+(o.w[ans.tkey]||o.w._)}).join("\n")+"\nFirst assignment: "+top.t;
 var b=new URLSearchParams();
